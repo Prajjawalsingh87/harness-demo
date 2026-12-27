@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T08:55:47+00:00",
+  "generated_at": "2026-12-27T09:15:32+00:00",
   "commit": "f42db7b",
   "healthy": false,
   "failed": 8,
@@ -85,11 +85,11 @@
       "name": "p95 latency /api/orders [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "1862 ms",
+      "value": "2304 ms",
       "budget": "500 ms",
       "ok": false,
       "details": [
-        "p50 1603.8 ms, p95 1862.4 ms, DB time p95 1564.0 ms over 49 requests"
+        "p50 1800.4 ms, p95 2303.8 ms, DB time p95 1873.1 ms over 48 requests"
       ],
       "files": [
         "app/routes/orders.py"
@@ -101,11 +101,11 @@
       "name": "p95 latency /api/users/{id} [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "93 ms",
+      "value": "65 ms",
       "budget": "300 ms",
       "ok": true,
       "details": [
-        "p50 59.5 ms, p95 93.1 ms, DB time p95 2.3 ms over 39 requests"
+        "p50 40.2 ms, p95 65.0 ms, DB time p95 2.5 ms over 34 requests"
       ],
       "files": [
         "app/routes/users.py"
@@ -133,11 +133,11 @@
       "name": "Error rate (HTTP 5xx) [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "3.19%",
+      "value": "3.41%",
       "budget": "1%",
       "ok": false,
       "details": [
-        "/api/users/{id} returned 3 server errors out of 39 requests (lookups of customer IDs that do not exist)"
+        "/api/users/{id} returned 3 server errors out of 34 requests (lookups of customer IDs that do not exist)"
       ],
       "files": [
         "app/routes/users.py"
@@ -165,8 +165,9 @@
       "budget": 0,
       "ok": false,
       "details": [
-        "7150x slow: SELECT SUM(qty * unit_price) AS total FROM order_items WHERE order_id = ?  ->  plan: SCAN order_items",
-        "2x slow: SELECT COUNT(*) AS n FROM orders WHERE user_id = ?  ->  plan: SCAN orders"
+        "7000x slow: SELECT SUM(qty * unit_price) AS total FROM order_items WHERE order_id = ?  ->  plan: SCAN order_items",
+        "2x slow: SELECT COUNT(*) AS n FROM orders WHERE user_id = ?  ->  plan: SCAN orders",
+        "1x slow: SELECT id, user_id, created_at, status FROM orders ORDER BY created_at DESC LIMIT ? OFFSET ?  ->  plan: SCAN orders USING INDEX idx_orders_created_at"
       ],
       "files": [
         "migrations/"
@@ -178,11 +179,11 @@
       "name": "Repeated log warnings",
       "kind": "inferential",
       "area": "runtime",
-      "value": 5774,
+      "value": 5644,
       "budget": "< 100",
       "ok": false,
       "details": [
-        "5774x WARNING app.pricing pricing fallback: no tax rate for city=<value> using default <n>"
+        "5644x WARNING app.pricing pricing fallback: no tax rate for city=<value> using default <n>"
       ],
       "files": [
         "app/services/pricing.py"
