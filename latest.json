@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:54:04+00:00",
+  "generated_at": "2026-12-30T09:44:04+00:00",
   "commit": "f42db7b",
   "healthy": false,
   "failed": 8,
@@ -73,7 +73,7 @@
         "tests/test_api.py::test_orders only checks that something exists or is truthy; it would pass even if the API returned wrong data or an error",
         "tests/test_api.py::test_user only checks that something exists or is truthy; it would pass even if the API returned wrong data or an error",
         "tests/test_api.py::test_health only checks that something exists or is truthy; it would pass even if the API returned wrong data or an error",
-        "Line coverage of app/: 91% (coverage alone does not prove the tests catch bugs)"
+        "Line coverage of app/: 90% (coverage alone does not prove the tests catch bugs)"
       ],
       "files": [
         "tests/test_api.py"
@@ -85,11 +85,11 @@
       "name": "p95 latency /api/orders [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "1895 ms",
+      "value": "1858 ms",
       "budget": "500 ms",
       "ok": false,
       "details": [
-        "p50 1637.6 ms, p95 1894.6 ms, DB time p95 1584.8 ms over 51 requests"
+        "p50 1560.6 ms, p95 1857.7 ms, DB time p95 1534.5 ms over 51 requests"
       ],
       "files": [
         "app/routes/orders.py"
@@ -101,11 +101,11 @@
       "name": "p95 latency /api/users/{id} [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "58 ms",
+      "value": "114 ms",
       "budget": "300 ms",
       "ok": true,
       "details": [
-        "p50 22.2 ms, p95 58.3 ms, DB time p95 2.0 ms over 36 requests"
+        "p50 93.0 ms, p95 114.4 ms, DB time p95 6.4 ms over 36 requests"
       ],
       "files": [
         "app/routes/users.py"
@@ -133,7 +133,7 @@
       "name": "Error rate (HTTP 5xx) [live (Vercel)]",
       "kind": "computational",
       "area": "runtime",
-      "value": "3.19%",
+      "value": "3.16%",
       "budget": "1%",
       "ok": false,
       "details": [
@@ -161,13 +161,11 @@
       "name": "Slow queries doing full table scans (EXPLAIN QUERY PLAN)",
       "kind": "computational",
       "area": "runtime",
-      "value": 2,
+      "value": 1,
       "budget": 0,
       "ok": false,
       "details": [
-        "6800x slow: SELECT SUM(qty * unit_price) AS total FROM order_items WHERE order_id = ?  ->  plan: SCAN order_items",
-        "1x slow: SELECT COUNT(*) AS n FROM orders WHERE user_id = ?  ->  plan: SCAN orders",
-        "1x slow: SELECT id, user_id, created_at, status FROM orders ORDER BY created_at DESC LIMIT ? OFFSET ?  ->  plan: SCAN orders USING INDEX idx_orders_created_at"
+        "11719x slow: SELECT SUM(qty * unit_price) AS total FROM order_items WHERE order_id = ?  ->  plan: SCAN order_items"
       ],
       "files": [
         "migrations/"
@@ -179,11 +177,11 @@
       "name": "Repeated log warnings",
       "kind": "inferential",
       "area": "runtime",
-      "value": 5480,
+      "value": 9528,
       "budget": "< 100",
       "ok": false,
       "details": [
-        "5480x WARNING app.pricing pricing fallback: no tax rate for city=<value> using default <n>"
+        "9528x WARNING app.pricing pricing fallback: no tax rate for city=<value> using default <n>"
       ],
       "files": [
         "app/services/pricing.py"
